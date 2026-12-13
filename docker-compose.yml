@@ -1,0 +1,33 @@
+networks:
+  polyglot-network:
+    name: polyglot-network
+    driver: bridge
+services:
+  dotnet-api:
+    build: ./dotnet-api/
+    networks:
+      - polyglot-network
+  go-api:
+    build: ./go-api/
+    networks:
+      - polyglot-network
+  frontend:
+    build: ./frontend/
+    networks:
+      - polyglot-network
+    environment:
+      DOTNET_API_URL: "http://dotnet-api:8080"
+      GO_API_URL: "http://go-api:9090"
+    depends_on:
+      - dotnet-api
+      - go-api
+  nginx:
+    build: ./nginx/
+    networks:
+      - polyglot-network
+    ports:
+      -  "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
