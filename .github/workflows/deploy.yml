@@ -40,24 +40,24 @@ jobs:
           context: ./dotnet-api
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/frontend:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/frontend:${{ steps.vars.outputs.sha_short }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/dotnet-api:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/dotnet-api:${{ steps.vars.outputs.sha_short }}
       - name: Build and push go-api
         uses: docker/build-push-action@v5
         with:
           context: ./go-api
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/frontend:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/frontend:${{ steps.vars.outputs.sha_short }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/go-api:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/go-api:${{ steps.vars.outputs.sha_short }}
       - name: Build and push nginx
         uses: docker/build-push-action@v5
         with:
           context: ./nginx
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/frontend:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/frontend:${{ steps.vars.outputs.sha_short }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/nginx:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/nginx:${{ steps.vars.outputs.sha_short }}
   deploy:
     runs-on: self-hosted
     needs: build-and-push
