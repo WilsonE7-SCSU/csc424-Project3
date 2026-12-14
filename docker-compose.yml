@@ -11,6 +11,10 @@ services:
     build: ./go-api/
     networks:
       - polyglot-network
+  go-api-2:
+    build: ./go-api/
+    networks:
+      - polyglot-network
   frontend:
     build: ./frontend/
     networks:
@@ -31,3 +35,4 @@ services:
       - frontend
       - dotnet-api
       - go-api
+      - go-api-2
