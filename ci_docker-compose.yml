@@ -11,6 +11,10 @@ services:
     image: YOUR_DOCKERHUB_USERNAME/go-api:YOUR_SHA
     networks:
       - polyglot-network
+  go-api-2:
+    image: YOUR_DOCKERHUB_USERNAME/go-api:YOUR_SHA
+    networks:
+      - polyglot-network
   frontend:
     image: YOUR_DOCKERHUB_USERNAME/frontend:YOUR_SHA
     networks:
@@ -31,3 +35,4 @@ services:
       - frontend
       - dotnet-api
       - go-api
+      - go-api-2
